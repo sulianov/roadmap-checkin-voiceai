@@ -1,0 +1,38 @@
+{
+  "team": "Agents Platform (synthetic demo data)",
+  "quarter": "Q1",
+  "initiatives": [
+    {
+      "id": "INIT-101",
+      "name": "Telephony onboarding wizard",
+      "owner": "Priya",
+      "status": "on_track",
+      "target_date": "2027-02-14",
+      "goal_metric": "Time from signup to first inbound call under 15 minutes"
+    },
+    {
+      "id": "INIT-102",
+      "name": "Agent observability dashboard v2",
+      "owner": "Priya",
+      "status": "on_track",
+      "target_date": "2027-03-06",
+      "goal_metric": "Weekly active projects using traces up 30 percent"
+    },
+    {
+      "id": "INIT-103",
+      "name": "Usage-based billing alerts",
+      "owner": "Priya",
+      "status": "at_risk",
+      "target_date": "2027-01-31",
+      "goal_metric": "Billing-surprise support tickets down 50 percent"
+    },
+    {
+      "id": "INIT-201",
+      "name": "Simulation scenarios in CI",
+      "owner": "Marco",
+      "status": "on_track",
+      "target_date": "2027-02-28",
+      "goal_metric": "40 percent of deploying projects run simulations before deploy"
+    }
+  ]
+}

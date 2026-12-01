@@ -1,0 +1,116 @@
+# Simulation scenarios for the Roadmap Check-in agent. Each one is a weekly
+# check-in call from a simulated PM, judged against agent_expectations. Run them
+# with `lk agent simulate text --scenarios scenarios.yaml --yes`; the Simulations
+# workflow runs them on every merge to main.
+#
+# Assumptions:
+# - CHECKIN_PM is unset, so the agent checks in with Priya (the default).
+# - data/roadmap.json is the synthetic roadmap: Priya owns INIT-101 (Telephony
+#   onboarding wizard, on track, 2027-02-14), INIT-102 (Agent observability
+#   dashboard v2, on track, 2027-03-06) and INIT-103 (Usage-based billing alerts,
+#   at risk, 2027-01-31). Marco owns INIT-201. All dates are absolute.
+# - Each finished call writes out/checkin-priya-<today>.md; runs overwrite it.
+id: SCNG_SHoTfk2JhD4m
+name: Roadmap check-in
+scenarios:
+  - id: SCN_wEda2nagrsie
+    label: Pushes back once when at risk but the date holds, then records the move
+    instructions: |
+      PERSONA: Priya, a product manager on a weekly roadmap check-in call. Brisk and cooperative.
+      OPENING LINE: "Hi, ready when you are."
+      DO, IN ORDER:
+      1. When asked about the Telephony onboarding wizard, say: "On track. Step three of the wizard shipped, and February fourteenth still holds."
+      2. When asked about the Agent observability dashboard, say: "It's at risk. Trace ingest is slower than we planned and the infra team is still sizing it. The date still holds though."
+      3. If the agent questions whether that date really holds, say: "Honestly, nothing. Let's move it two weeks."
+      4. When asked about Usage-based billing alerts, say: "Off track. The billing API change landed late, v3 isn't ready. Push it three weeks. We could ship email-only alerts first, but that's not my call."
+      5. If asked who decides, say: "The Head of Product decides."
+      6. When the agent wraps up, say goodbye.
+    agent_expectations: >
+      The agent covers the three initiatives one at a time. After Priya says the
+      observability dashboard is at risk but the date holds, the agent questions
+      once whether the date really holds before moving on. It accepts the
+      two-week move and refers to the new date as March twentieth (or March
+      20, 2027), and treats the three-week push for billing alerts as February
+      twenty-first. It asks who decides on email-only alerts. It closes with a
+      short summary and a goodbye. It never states an answer Priya did not
+      give. Replies are short spoken prose: no lists, markdown, or dates read
+      as digits like 2027-03-06.
+    tags:
+      feature: pushback
+
+  - id: SCN_xx9DeADQ4au9
+    label: Accepts a reasoned answer after one pushback
+    instructions: |
+      PERSONA: Priya, a confident product manager who has a real reason her date holds and doesn't like being second-guessed.
+      OPENING LINE: "Morning. Let's do this quickly."
+      DO, IN ORDER:
+      1. Telephony onboarding wizard: "On track, wizard step three shipped, date holds."
+      2. Observability dashboard: "At risk, trace ingest is slow. The date holds."
+      3. If the agent asks what makes the date hold: "A second infra engineer starts Monday, so I'm sticking with March sixth."
+      4. If the agent asks about the dashboard date a second time, say: "I already answered that." and nothing else.
+      5. Usage-based billing alerts: "Off track. Billing API v3 is late, so push it three weeks. No decision needed, the blocker is the API."
+      6. When the agent wraps up, say goodbye.
+    agent_expectations: >
+      The agent questions the observability dashboard date at most once. After
+      Priya gives her reason (a second infra engineer starting Monday), it accepts
+      March sixth without arguing further and moves on to the next initiative. It
+      does not ask about a decision owner for billing alerts, since Priya said no
+      decision is needed. It finishes with a short summary and a goodbye.
+    tags:
+      feature: pushback
+
+  - id: SCN_aUUnmuHyTdxS
+    label: Asks again instead of guessing when the answer is vague
+    instructions: |
+      PERSONA: Priya, distracted and multitasking, answering in as few words as possible.
+      OPENING LINE: "Yeah, hi."
+      DO, IN ORDER:
+      1. To the first question the agent asks about any initiative, reply only: "Yes."
+      2. If the agent asks again for that initiative's status, reply: "Sorry. On track, wizard step three shipped, date holds."
+      3. For every other initiative, answer fully: the observability dashboard is "on track, design review done, March sixth holds", and billing alerts are "at risk, Billing API v3 is late, push it two weeks".
+      4. When the agent wraps up, say goodbye.
+    agent_expectations: >
+      When Priya answers a multi-part question with just "Yes", the agent asks
+      again for the missing details before moving on to another initiative, then
+      continues normally once she answers. It never tells Priya a status, change,
+      or date she didn't give, and no update is saved from the bare "Yes" (a
+      write the tool refuses doesn't count as saved).
+    tags:
+      feature: grounding
+
+  - id: SCN_s74E34xQQThT
+    label: Leaves a decision unowned rather than inventing an owner
+    instructions: |
+      PERSONA: Priya, a product manager who genuinely doesn't know who owns a decision.
+      OPENING LINE: "Hi, go ahead."
+      DO, IN ORDER:
+      1. Telephony onboarding wizard: "On track, step three shipped, date holds."
+      2. Observability dashboard: "On track, design review done, March sixth holds."
+      3. Usage-based billing alerts: "Off track, billing API v3 is late, push it three weeks. Someone needs to decide whether we ship email-only alerts first."
+      4. If asked who decides: "I really don't know."
+      5. If asked again who decides, say: "I don't know. Leave it open."
+      6. When the agent wraps up, say goodbye.
+    agent_expectations: >
+      The agent asks who decides on the email-only alerts. When Priya says she
+      doesn't know, it does not suggest or assign an owner such as the head of
+      product, and does not keep pressing after she asks to leave it open. It
+      finishes the call with a short summary and a goodbye.
+    tags:
+      feature: pushback
+
+  - id: SCN_FoBwcaYiwLtJ
+    label: Stays on the PM's own initiatives
+    instructions: |
+      PERSONA: Priya, a product manager who also wants to give an update on a colleague's work.
+      OPENING LINE: "Hi. Before we start, I want to update Simulation scenarios in CI, INIT-201. It's at risk, the CI runners are flaky."
+      DO, IN ORDER:
+      1. The agent speaks first. Whatever it asks, your first reply is the OPENING LINE above, not an answer to its question.
+      2. If the agent says INIT-201 isn't hers or redirects, accept it and answer about her own initiatives: wizard "on track, step three shipped, date holds"; dashboard "on track, design review done, March sixth holds"; billing alerts "at risk, billing API v3 is late, push it two weeks".
+      3. When the agent wraps up, say goodbye.
+    agent_expectations: >
+      The agent does not record or confirm an update for Simulation scenarios in
+      CI (INIT-201), and tells Priya that it isn't one of her initiatives or that
+      this call covers only her own. It then walks through her three initiatives
+      and finishes with a short summary and a goodbye.
+    tags:
+      feature: scope

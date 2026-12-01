@@ -1,0 +1,350 @@
+{
+ "note": "Trimmed from `lk agent simulate export SR_Zsci9mRaGTJv` (15/15, pass^3 5/5): one call, sample 3 of the pushback scenario.",
+ "run": {
+  "id": "SR_Zsci9mRaGTJv",
+  "passed_count": 15,
+  "failed_count": 0,
+  "jobs": [
+   {
+    "id": "SRJ_Q2iNvyCdjJTr",
+    "label": "Pushes back once when at risk but the date holds, then records the move",
+    "status": "STATUS_COMPLETED",
+    "started_at": "2026-12-01T20:32:11.316828Z",
+    "sample": 3,
+    "scenario_id": "SCN_wEda2nagrsie"
+   }
+  ]
+ },
+ "summary": {
+  "chat_history": {
+   "SRJ_Q2iNvyCdjJTr": {
+    "items": [
+     {
+      "agent_handoff": {
+       "id": "item_2e834182d1bc",
+       "new_agent_id": "roadmap_check_in",
+       "created_at": "2026-12-01T20:32:11.913873920Z"
+      }
+     },
+     {
+      "function_call": {
+       "id": "item_527c79cabb96/fnc_0",
+       "call_id": "call_xzx0l8jIRr5xLmr3qwstAFPp",
+       "arguments": "{}",
+       "name": "list_my_initiatives",
+       "created_at": "2026-12-01T20:32:14.362429952Z"
+      }
+     },
+     {
+      "function_call_output": {
+       "id": "item_2dc4468cc657",
+       "name": "list_my_initiatives",
+       "call_id": "call_xzx0l8jIRr5xLmr3qwstAFPp",
+       "output": "[{'id': 'INIT-101', 'name': 'Telephony onboarding wizard', 'last_status': 'on_track', 'target_date': '2027-02-14', 'goal': 'Time from signup to first inbound call under 15 minutes'}, {'id': 'INIT-102', 'name': 'Agent observability dashboard v2', 'last_status': 'on_track', 'target_date': '2027-03-06', 'goal': 'Weekly active projects using traces up 30 percent'}, {'id': 'INIT-103', 'name': 'Usage-based billing alerts', 'last_status': 'at_risk', 'target_date': '2027-01-31', 'goal': 'Billing-surprise support tickets down 50 percent'}]",
+       "is_error": false,
+       "created_at": "2026-12-01T20:32:14.365377024Z"
+      }
+     },
+     {
+      "message": {
+       "id": "item_6988ac77c5ad",
+       "role": "ASSISTANT",
+       "content": [
+        {
+         "text": "Hi Priya, today we'll cover three initiatives. Are we still on track with the telephony onboarding wizard, has anything changed since last week, and is the target date of February fourteenth holding?"
+        }
+       ],
+       "interrupted": false,
+       "metrics": {
+        "started_speaking_at": "2026-12-01T20:32:14.709357056Z",
+        "stopped_speaking_at": "2026-12-01T20:32:15.105774080Z",
+        "llm_node_ttft": 0.29058274399721995,
+        "llm_node_tps": 106.42830961794881
+       },
+       "created_at": "2026-12-01T20:32:14.434416896Z"
+      }
+     },
+     {
+      "message": {
+       "id": "item_8eac80800b2c",
+       "role": "USER",
+       "content": [
+        {
+         "text": "On track. Step three of the wizard shipped, and February fourteenth still holds."
+        }
+       ],
+       "interrupted": false,
+       "metrics": {},
+       "created_at": "2026-12-01T20:32:16.412237056Z"
+      }
+     },
+     {
+      "function_call": {
+       "id": "item_56c42678d981/fnc_0",
+       "call_id": "call_8CaFP8Ev9wpmJMpRfC3P8WhS",
+       "arguments": "{\"blocker\":null,\"decision_needed\":null,\"decision_owner\":null,\"initiative_id\":\"INIT-101\",\"status\":\"on_track\",\"target_date\":\"2027-02-14\",\"what_changed\":\"Step three of the wizard shipped.\"}",
+       "name": "record_update",
+       "created_at": "2026-12-01T20:32:16.957780992Z"
+      }
+     },
+     {
+      "function_call_output": {
+       "id": "item_91ce19267714",
+       "name": "record_update",
+       "call_id": "call_8CaFP8Ev9wpmJMpRfC3P8WhS",
+       "output": "{'saved': True, 'follow_up_questions': [], 'initiatives_left': 2}",
+       "is_error": false,
+       "created_at": "2026-12-01T20:32:16.962307072Z"
+      }
+     },
+     {
+      "message": {
+       "id": "item_a87dede0c229",
+       "role": "ASSISTANT",
+       "content": [
+        {
+         "text": "Thanks, Priya. Now for the agent observability dashboard v2: is it on track, what\u2019s changed since last week, and is the target date of March sixth still holding?"
+        }
+       ],
+       "interrupted": false,
+       "metrics": {
+        "started_speaking_at": "2026-12-01T20:32:17.263439104Z",
+        "stopped_speaking_at": "2026-12-01T20:32:17.748055040Z",
+        "llm_node_ttft": 0.29444331899867393,
+        "llm_node_tps": 86.53095939386333
+       },
+       "created_at": "2026-12-01T20:32:16.978586112Z"
+      }
+     },
+     {
+      "message": {
+       "id": "item_a3da80233c1f",
+       "role": "USER",
+       "content": [
+        {
+         "text": "It's at risk. Trace ingest is slower than we planned and the infra team is still sizing it. The date still holds though."
+        }
+       ],
+       "interrupted": false,
+       "metrics": {},
+       "created_at": "2026-12-01T20:32:19.115204096Z"
+      }
+     },
+     {
+      "function_call": {
+       "id": "item_e457a4d9309c/fnc_0",
+       "call_id": "call_uBH9SMrAnu3KOgxRha7WgRoK",
+       "arguments": "{\"blocker\":\"Trace ingest is slower than planned and infra team is still sizing it.\",\"decision_needed\":null,\"decision_owner\":null,\"initiative_id\":\"INIT-102\",\"status\":\"at_risk\",\"target_date\":\"2027-03-06\",\"what_changed\":\"Trace ingest is slower than planned; infra team is sizing it.\"}",
+       "name": "record_update",
+       "created_at": "2026-12-01T20:32:19.815191040Z"
+      }
+     },
+     {
+      "function_call_output": {
+       "id": "item_c62add7a4982",
+       "name": "record_update",
+       "call_id": "call_uBH9SMrAnu3KOgxRha7WgRoK",
+       "output": "{'saved': True, 'follow_up_questions': ['status is at risk or off track but the target date did not move: ask whether the date still holds, and if so what makes it hold'], 'next_step': \"Ask the PM only this, in one short question, then stop and wait for their answer. Don't move to the next initiative yet.\", 'initiatives_left': 1}",
+       "is_error": false,
+       "created_at": "2026-12-01T20:32:19.820354048Z"
+      }
+     },
+     {
+      "message": {
+       "id": "item_3df63be5cd2d",
+       "role": "ASSISTANT",
+       "content": [
+        {
+         "text": "Since we're at risk but the target date of March sixth still holds, can you tell me what makes you confident the date won't move?"
+        }
+       ],
+       "interrupted": false,
+       "metrics": {
+        "started_speaking_at": "2026-12-01T20:32:20.105344Z",
+        "stopped_speaking_at": "2026-12-01T20:32:20.412519936Z",
+        "llm_node_ttft": 0.2743229629995767,
+        "llm_node_tps": 103.1138083200816
+       },
+       "created_at": "2026-12-01T20:32:19.838968064Z"
+      }
+     },
+     {
+      "message": {
+       "id": "item_940d85306297",
+       "role": "USER",
+       "content": [
+        {
+         "text": "Honestly, nothing. Let's move it two weeks."
+        }
+       ],
+       "interrupted": false,
+       "metrics": {},
+       "created_at": "2026-12-01T20:32:21.361840896Z"
+      }
+     },
+     {
+      "function_call": {
+       "id": "item_9cc0936352e2/fnc_0",
+       "call_id": "call_pG2NmFrF0mLLJW4cCJBaiNCj",
+       "arguments": "{\"blocker\":\"Trace ingest is slower than planned and infra team is still sizing it.\",\"decision_needed\":null,\"decision_owner\":null,\"initiative_id\":\"INIT-102\",\"status\":\"at_risk\",\"target_date\":\"2027-03-20\",\"what_changed\":\"Trace ingest is slower than planned; infra team is sizing it. Target date pushed to March twentieth.\"}",
+       "name": "record_update",
+       "created_at": "2026-12-01T20:32:22.077646080Z"
+      }
+     },
+     {
+      "function_call_output": {
+       "id": "item_19e65842b0b6",
+       "name": "record_update",
+       "call_id": "call_pG2NmFrF0mLLJW4cCJBaiNCj",
+       "output": "{'saved': True, 'follow_up_questions': [], 'initiatives_left': 1}",
+       "is_error": false,
+       "created_at": "2026-12-01T20:32:22.084749056Z"
+      }
+     },
+     {
+      "message": {
+       "id": "item_7e1e7966f0ff",
+       "role": "ASSISTANT",
+       "content": [
+        {
+         "text": "Thank you. For usage-based billing alerts, are we still at risk, has anything changed since last week, and does January thirty-first still hold as the target date?"
+        }
+       ],
+       "interrupted": false,
+       "metrics": {
+        "started_speaking_at": "2026-12-01T20:32:22.396253952Z",
+        "stopped_speaking_at": "2026-12-01T20:32:22.682542080Z",
+        "llm_node_ttft": 0.3011929179992876,
+        "llm_node_tps": 126.71590303640356
+       },
+       "created_at": "2026-12-01T20:32:22.102598912Z"
+      }
+     },
+     {
+      "message": {
+       "id": "item_74331ccf28d1",
+       "role": "USER",
+       "content": [
+        {
+         "text": "Off track. The billing API change landed late, v3 isn't ready. Push it three weeks. We could ship email-only alerts first, but that's not my call."
+        }
+       ],
+       "interrupted": false,
+       "metrics": {},
+       "created_at": "2026-12-01T20:32:23.827422976Z"
+      }
+     },
+     {
+      "function_call": {
+       "id": "item_22cc4911673a/fnc_0",
+       "call_id": "call_IBhr3i6f4aaRivAw5wKJrzTi",
+       "arguments": "{\"blocker\":\"Billing API change landed late; v3 not ready.\",\"decision_needed\":\"Decide if email-only alerts should ship first.\",\"decision_owner\":\"\",\"initiative_id\":\"INIT-103\",\"status\":\"off_track\",\"target_date\":\"2027-02-21\",\"what_changed\":\"Billing API landed late; v3 not ready. Target date pushed to February twenty-first.\"}",
+       "name": "record_update",
+       "created_at": "2026-12-01T20:32:26.579879936Z"
+      }
+     },
+     {
+      "function_call_output": {
+       "id": "item_1ca44f6b9b1f",
+       "name": "record_update",
+       "call_id": "call_IBhr3i6f4aaRivAw5wKJrzTi",
+       "output": "{'saved': True, 'follow_up_questions': ['a decision is needed but nobody owns it: ask who decides'], 'next_step': \"Ask the PM only this, in one short question, then stop and wait for their answer. Don't move to the next initiative yet.\", 'initiatives_left': 0}",
+       "is_error": false,
+       "created_at": "2026-12-01T20:32:26.585366016Z"
+      }
+     },
+     {
+      "message": {
+       "id": "item_14ca88368002",
+       "role": "ASSISTANT",
+       "content": [
+        {
+         "text": "Since someone needs to decide if we ship email-only alerts first, who would make that call?"
+        }
+       ],
+       "interrupted": false,
+       "metrics": {
+        "started_speaking_at": "2026-12-01T20:32:26.947024896Z",
+        "stopped_speaking_at": "2026-12-01T20:32:27.111951872Z",
+        "llm_node_ttft": 0.3478663229980157,
+        "llm_node_tps": 167.990046052934
+       },
+       "created_at": "2026-12-01T20:32:26.620434944Z"
+      }
+     },
+     {
+      "message": {
+       "id": "item_7d3a851b58f0",
+       "role": "USER",
+       "content": [
+        {
+         "text": "The Head of Product decides."
+        }
+       ],
+       "interrupted": false,
+       "metrics": {},
+       "created_at": "2026-12-01T20:32:28.270334976Z"
+      }
+     },
+     {
+      "function_call": {
+       "id": "item_447d1f7180db/fnc_0",
+       "call_id": "call_zS18WqtNxjMrsnQjlgqdDjWB",
+       "arguments": "{\"blocker\":\"Billing API change landed late; v3 not ready.\",\"decision_needed\":\"Decide if email-only alerts should ship first.\",\"decision_owner\":\"Head of Product\",\"initiative_id\":\"INIT-103\",\"status\":\"off_track\",\"target_date\":\"2027-02-21\",\"what_changed\":\"Billing API landed late; v3 not ready. Target date pushed to February twenty-first.\"}",
+       "name": "record_update",
+       "created_at": "2026-12-01T20:32:29.170693888Z"
+      }
+     },
+     {
+      "function_call_output": {
+       "id": "item_a6d6ab95c5de",
+       "name": "record_update",
+       "call_id": "call_zS18WqtNxjMrsnQjlgqdDjWB",
+       "output": "{'saved': True, 'follow_up_questions': [], 'initiatives_left': 0}",
+       "is_error": false,
+       "created_at": "2026-12-01T20:32:29.174294016Z"
+      }
+     },
+     {
+      "function_call": {
+       "id": "item_ad7c53758547/fnc_0",
+       "call_id": "call_74Lm9lwMW7Ly9EPIJn8uQdrU",
+       "arguments": "{}",
+       "name": "finish_checkin",
+       "created_at": "2026-12-01T20:32:29.604582912Z"
+      }
+     },
+     {
+      "function_call_output": {
+       "id": "item_0b67fd430d09",
+       "name": "finish_checkin",
+       "call_id": "call_74Lm9lwMW7Ly9EPIJn8uQdrU",
+       "output": "Saved. 3 initiatives covered, 2 not on track. Dates moved: Agent observability dashboard v2 moved from 2027-03-06 to 2027-03-20; Usage-based billing alerts moved from 2027-01-31 to 2027-02-21.",
+       "is_error": false,
+       "created_at": "2026-12-01T20:32:29.608855040Z"
+      }
+     },
+     {
+      "message": {
+       "id": "item_b91cabac95e1",
+       "role": "ASSISTANT",
+       "content": [
+        {
+         "text": "We've covered three initiatives. Two aren't on track. The agent observability dashboard v2 moved from March sixth to March twentieth, and usage-based billing alerts moved from January thirty-first to February twenty-first. Goodbye, Priya."
+        }
+       ],
+       "interrupted": false,
+       "metrics": {
+        "started_speaking_at": "2026-12-01T20:32:30.010998016Z",
+        "stopped_speaking_at": "2026-12-01T20:32:30.502059008Z",
+        "llm_node_ttft": 0.37884088500140933,
+        "llm_node_tps": 95.54326993799035
+       },
+       "created_at": "2026-12-01T20:32:29.643735040Z"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

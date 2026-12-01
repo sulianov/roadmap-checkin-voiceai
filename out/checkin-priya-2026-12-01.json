@@ -1,0 +1,29 @@
+{
+  "INIT-101": {
+    "initiative_id": "INIT-101",
+    "status": "on_track",
+    "what_changed": "Step three of the wizard shipped.",
+    "target_date": "2027-02-14",
+    "blocker": "",
+    "decision_needed": "",
+    "decision_owner": ""
+  },
+  "INIT-102": {
+    "initiative_id": "INIT-102",
+    "status": "at_risk",
+    "what_changed": "Trace ingest is slower than planned; infra team is sizing it. Target date pushed to March twentieth.",
+    "target_date": "2027-03-20",
+    "blocker": "Trace ingest is slower than planned and infra team is still sizing it.",
+    "decision_needed": "",
+    "decision_owner": ""
+  },
+  "INIT-103": {
+    "initiative_id": "INIT-103",
+    "status": "off_track",
+    "what_changed": "Billing API landed late; v3 not ready. Target date pushed to February twenty-first.",
+    "target_date": "2027-02-21",
+    "blocker": "Billing API change landed late; v3 not ready.",
+    "decision_needed": "Decide if email-only alerts should ship first.",
+    "decision_owner": "Head of Product"
+  }
+}
